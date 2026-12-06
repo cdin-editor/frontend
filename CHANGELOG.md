@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3] - Unreleased
+
+### Fixed
+
+- Complete partial writes for the TUI terminal's initial mode-entry and final restoration sequences on POSIX and Windows. This prevents a short platform write from dropping the trailing alternate-screen restoration sequence during shutdown.
+
+
 ## [1.2.2] - 2026-11-13
 
 ### Fixed
