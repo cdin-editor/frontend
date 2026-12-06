@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-set(CDIN_FRONTEND_VERSION "1.2.2" CACHE STRING "Local/development Frontend package version")
+set(CDIN_FRONTEND_VERSION "1.2.3" CACHE STRING "Local/development Frontend package version")
 if(NOT CDIN_FRONTEND_VERSION MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+$")
     message(FATAL_ERROR "CDIN_FRONTEND_VERSION must be a MAJOR.MINOR.PATCH version")
 endif()
