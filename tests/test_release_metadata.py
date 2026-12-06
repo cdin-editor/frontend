@@ -20,7 +20,7 @@ class ReleaseIdentityTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.project_root = Path(self.temporary.name)
         (self.project_root / "CMakeLists.txt").write_text(
-            'set(CDIN_FRONTEND_VERSION "1.2.2" CACHE STRING "Local/development Frontend package version")\n'
+            'set(CDIN_FRONTEND_VERSION "1.2.3" CACHE STRING "Local/development Frontend package version")\n'
             'project(cdin_frontend VERSION "${CDIN_FRONTEND_VERSION}" LANGUAGES C)\n',
             encoding="utf-8",
         )
@@ -45,7 +45,7 @@ class ReleaseIdentityTests(unittest.TestCase):
                 project_root=self.project_root,
             )
 
-        self.assertEqual(version, "1.2.2")
+        self.assertEqual(version, "1.2.3")
         self.assertEqual(revision, self.revision)
         self.assertEqual(calls, [["git", "rev-parse", "--verify", "HEAD"]])
 
@@ -78,7 +78,7 @@ class ReleaseIdentityTests(unittest.TestCase):
                 project_root=self.project_root,
             )
 
-        self.assertEqual(version, "1.2.2")
+        self.assertEqual(version, "1.2.3")
         self.assertEqual(revision, self.revision)
 
     def test_branch_dry_run_rejects_non_pipeline_candidate_tag(self) -> None:
@@ -106,7 +106,7 @@ class ReleaseIdentityTests(unittest.TestCase):
                 project_root=self.project_root,
             )
 
-        self.assertEqual(version, "1.2.2")
+        self.assertEqual(version, "1.2.3")
         self.assertEqual(revision, self.revision)
         self.assertEqual(
             calls,
@@ -143,7 +143,7 @@ class ReleaseIdentityTests(unittest.TestCase):
             project_root=self.project_root,
             allow_untagged=True,
         )
-        self.assertEqual(version, "1.2.2")
+        self.assertEqual(version, "1.2.3")
         self.assertEqual(revision, "")
 
     def test_tagless_release_packaging_is_not_allowed_without_opt_in(self) -> None:
@@ -196,7 +196,7 @@ class ReleaseArtifactLayoutTests(unittest.TestCase):
         self.assertIn("python3 scripts/release_identity.py --allow-untagged", source_script)
         self.assertIn("from release_identity import", metadata_script)
         self.assertIn(
-            'set(CDIN_FRONTEND_VERSION "1.2.2" CACHE STRING',
+            'set(CDIN_FRONTEND_VERSION "1.2.3" CACHE STRING',
             cmake,
         )
         self.assertIn('project(cdin_frontend VERSION "${CDIN_FRONTEND_VERSION}" LANGUAGES C)', cmake)
@@ -207,7 +207,7 @@ class ReleaseArtifactLayoutTests(unittest.TestCase):
         self.assertIn('"${PROJECT_VERSION}"', cmake)
         self.assertIn("CDIN_FRONTEND_PROJECT_VERSION_STRING", version_test)
         source_version_header = (repository_root / "include" / "cdin" / "frontend" / "core" / "version.h").read_text(encoding="utf-8")
-        self.assertIn('CDIN_FRONTEND_FOUNDATION_VERSION_STRING "1.2.2"', source_version_header)
+        self.assertIn('CDIN_FRONTEND_FOUNDATION_VERSION_STRING "1.2.3"', source_version_header)
         self.assertIn("release_identity.py | cut -f1", release_workflow)
         ci_check = (repository_root / "scripts" / "ci-check.sh").read_text(encoding="utf-8")
         self.assertIn('cmake -S . -B build "-DCDIN_FRONTEND_VERSION=${CDIN_FRONTEND_VERSION}" "$@"', ci_check)
