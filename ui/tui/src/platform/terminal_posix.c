@@ -49,6 +49,18 @@ static ptrdiff_t terminal_write(void *opaque, const uint8_t *bytes, size_t lengt
     return (ptrdiff_t)amount;
 }
 
+/* Terminal lifecycle sequences must be complete even when a platform write is short. */
+static int terminal_write_all(terminal_context *context, const uint8_t *bytes, size_t length)
+{
+    size_t offset = 0u;
+    while (offset < length) {
+        ptrdiff_t amount = terminal_write(context, bytes + offset, length - offset);
+        if (amount <= 0 || (size_t)amount > length - offset) return -1;
+        offset += (size_t)amount;
+    }
+    return 0;
+}
+
 static int terminal_size(void *opaque, uint32_t *columns, uint32_t *rows)
 {
     terminal_context *context = (terminal_context *)opaque;
@@ -101,7 +113,7 @@ cdin_frontend_terminal_status cdin_frontend_terminal_open(cdin_frontend_terminal
     terminal->write = terminal_write;
     terminal->size = terminal_size;
     terminal->active = 1;
-    if (terminal_write(context, enter, sizeof(enter) - 1u) != (ptrdiff_t)(sizeof(enter) - 1u)) {
+    if (terminal_write_all(context, enter, sizeof(enter) - 1u) != 0) {
         cdin_frontend_terminal_close(terminal);
         return CDIN_FRONTEND_TERMINAL_IO_ERROR;
     }
@@ -115,7 +127,7 @@ void cdin_frontend_terminal_close(cdin_frontend_terminal *terminal)
     if (terminal == NULL) return;
     context = (terminal_context *)terminal->context;
     if (context != NULL) {
-        if (terminal->active) (void)terminal_write(context, leave, sizeof(leave) - 1u);
+        if (terminal->active) (void)terminal_write_all(context, leave, sizeof(leave) - 1u);
         if (context->have_original) (void)tcsetattr(context->input_fd, TCSAFLUSH, &context->original);
         /* STDIN_FILENO is process-owned and must never be closed here. */
         free(context);
