@@ -42,7 +42,7 @@ The current cross-project design authority is [CDIN Spec 1.2.0](https://github.c
 
 ## Package status
 
-The next Frontend package identity is **1.2.2**. Release builds resolve the
+The next Frontend package identity is **1.2.3**. Release builds resolve the
 package version from the exact immutable `vMAJOR.MINOR.PATCH` Git tag and use
 that same value for the source archive, Core/TUI/GUI-SDL packages, generated
 public Foundation version header and ADR-0028 metadata. Tagless development
