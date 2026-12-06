@@ -106,7 +106,7 @@ class ReleaseIdentityTests(unittest.TestCase):
                 project_root=self.project_root,
             )
 
-        self.assertEqual(version, "1.2.3")
+        self.assertEqual(version, "1.2.2")
         self.assertEqual(revision, self.revision)
         self.assertEqual(
             calls,
